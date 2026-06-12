@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dogtown — German-Style Franks, Garbage Plates & Veggie Eats · Rochester, NY</title>
+  <meta name="description" content="Dogtown is a tiny Rochester shack serving snappy German-style franks named after dog breeds, legendary garbage plates, burgers and tons of veggie & vegan options. 4.7★ from 3,725 reviews. 691 Monroe Ave." />
+  <meta name="theme-color" content="#B91C1C" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dogtown — Rochester's Beloved Hot Dog Shack" />
+  <meta property="og:description" content="Snappy German-style franks named after dog breeds. Garbage plates. Vegan & veggie options. 4.7★ · 3,725 reviews." />
+  <meta property="og:type" content="restaurant" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ketchup: { DEFAULT: '#C81E1E', dark: '#8F1414', deep: '#5C0D0D' },
+            mustard: { DEFAULT: '#E8A317', deep: '#CA8A04', light: '#F6CD63' },
+            cream:   { DEFAULT: '#FBF3E4', deeper: '#F4E6CC' },
+            charcoal:'#23160F',
+          },
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            head:    ['"Bricolage Grotesque"', 'sans-serif'],
+            body:    ['Karla', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --nav-h: 76px; }
+    html, body { background:#FBF3E4; }
+    body { font-family:'Karla', system-ui, sans-serif; color:#23160F; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+    /* Vintage paper grain overlay */
+    .grain::before{
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.05;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .stitch { box-shadow: 0 0 0 2px #FBF3E4, 0 0 0 4px currentColor; }
+    .text-stroke { -webkit-text-stroke: 2px #23160F; }
+
+    /* Scroll reveal */
+    .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in{ opacity:1; transform:none; }
+
+    /* Marquee */
+    .marquee{ display:flex; width:max-content; animation:scroll 26s linear infinite; }
+    @keyframes scroll{ to{ transform:translateX(-50%); } }
+
+    .underline-grow{ background-image:linear-gradient(currentColor,currentColor); background-size:0% 2px; background-repeat:no-repeat; background-position:0 100%; transition:background-size .3s ease; }
+    .underline-grow:hover{ background-size:100% 2px; }
+
+    /* Hero video tint */
+    .hero-veil{ background:radial-gradient(120% 90% at 50% 35%, rgba(92,13,13,.15) 0%, rgba(92,13,13,.55) 60%, rgba(35,22,15,.86) 100%); }
+
+    .btn-pop{ transition:transform .18s ease, box-shadow .18s ease, background-color .2s ease; }
+    .btn-pop:hover{ transform:translateY(-2px); }
+    .btn-pop:active{ transform:translateY(0); }
+
+    @media (prefers-reduced-motion: reduce){
+      .marquee{ animation:none; }
+      .reveal{ opacity:1; transform:none; transition:none; }
+      html{ scroll-behavior:auto; }
+    }
+  </style>
+</head>
+
+<body class="grain antialiased">
+
+  <!-- Skip link -->
+  <a href="#menu" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-3 focus:left-3 focus:bg-charcoal focus:text-cream focus:px-4 focus:py-2 focus:rounded-lg">Skip to menu</a>
+
+  <!-- ============ NAV ============ -->
+  <header id="nav" class="fixed top-3 inset-x-3 sm:inset-x-4 z-40 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between gap-4 rounded-2xl bg-cream/85 backdrop-blur-md border-2 border-charcoal/10 px-4 sm:px-5 py-2.5 shadow-[0_10px_30px_-12px_rgba(35,22,15,.45)]">
+      <a href="#top" class="flex items-center gap-2.5 group" aria-label="Dogtown home">
+        <span class="grid place-items-center w-10 h-10 rounded-xl bg-ketchup text-cream rotate-[-6deg] group-hover:rotate-0 transition-transform">
+          <!-- hot dog icon -->
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14c-1.5 1.5-1.5 4 0 5.5s4 1.5 5.5 0L20 9c1.5-1.5 1.5-4 0-5.5S16 2 14.5 3.5z"/><path d="M8.5 12.5l7-7"/></svg>
+        </span>
+        <span class="font-display text-2xl tracking-wide text-charcoal leading-none">DOG<span class="text-ketchup">TOWN</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7 font-head font-semibold text-[15px] text-charcoal/80">
+        <a href="#menu" class="underline-grow hover:text-charcoal">Menu</a>
+        <a href="#story" class="underline-grow hover:text-charcoal">Our Story</a>
+        <a href="#reviews" class="underline-grow hover:text-charcoal">Reviews</a>
+        <a href="#visit" class="underline-grow hover:text-charcoal">Visit</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="tel:+15852716620" class="hidden sm:inline-flex items-center gap-2 font-head font-bold text-sm text-charcoal hover:text-ketchup transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (585) 271-6620
+        </a>
+        <a href="https://dogtownhots.com" target="_blank" rel="noopener" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-charcoal text-cream font-head font-bold text-sm px-4 py-2.5 cursor-pointer hover:bg-ketchup">
+          Order Now
+        </a>
+        <button id="burger" class="md:hidden grid place-items-center w-10 h-10 rounded-xl border-2 border-charcoal/15 text-charcoal cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden mt-2 max-w-7xl mx-auto rounded-2xl bg-cream border-2 border-charcoal/10 p-4 shadow-xl">
+      <div class="flex flex-col font-head font-semibold text-lg text-charcoal divide-y divide-charcoal/10">
+        <a href="#menu" class="py-3 cursor-pointer">Menu</a>
+        <a href="#story" class="py-3 cursor-pointer">Our Story</a>
+        <a href="#reviews" class="py-3 cursor-pointer">Reviews</a>
+        <a href="#visit" class="py-3 cursor-pointer">Visit</a>
+        <a href="tel:+15852716620" class="py-3 text-ketchup cursor-pointer">Call (585) 271-6620</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative min-h-[100svh] flex items-center overflow-hidden text-cream">
+    <!-- 3D video -->
+    <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline poster="" aria-hidden="true">
+      <source src="assets/hero-hotdog.mp4" type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 hero-veil"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-16">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full bg-mustard text-charcoal font-head font-bold text-xs sm:text-sm uppercase tracking-widest px-4 py-1.5 stitch text-mustard mb-6">
+          <span class="text-charcoal">★ 4.7 · Rochester, NY since the day it got snappy</span>
+        </span>
+
+        <h1 class="font-display uppercase leading-[0.86] tracking-tight text-[clamp(3.2rem,12vw,8.5rem)] drop-shadow-[0_6px_0_rgba(92,13,13,.5)]">
+          Snappy dogs.<br/>
+          <span class="text-mustard-light">Killer garbage</span><br/>
+          plates.
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-2xl font-body text-cream/90 max-w-xl">
+          A tiny shack on Monroe Ave famous for German-style franks named after dog breeds — plus burgers and a stacked lineup of veggie &amp; vegan eats.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+          <a href="#menu" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-ketchup text-cream font-head font-extrabold text-lg px-7 py-4 cursor-pointer hover:bg-ketchup-dark shadow-[0_14px_0_-2px_#5C0D0D]">
+            See the Menu
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#visit" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-cream/10 backdrop-blur border-2 border-cream/40 text-cream font-head font-bold text-lg px-7 py-4 cursor-pointer hover:bg-cream/20">
+            Get Directions
+          </a>
+        </div>
+
+        <dl class="mt-12 flex flex-wrap gap-x-9 gap-y-4 font-head">
+          <div><dt class="text-cream/60 text-xs uppercase tracking-widest">Reviews</dt><dd class="text-2xl font-extrabold">3,725 ★</dd></div>
+          <div><dt class="text-cream/60 text-xs uppercase tracking-widest">Per person</dt><dd class="text-2xl font-extrabold">$10–20</dd></div>
+          <div><dt class="text-cream/60 text-xs uppercase tracking-widest">Right now</dt><dd class="text-2xl font-extrabold text-mustard-light">Open till 10:45</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- scroll cue -->
+    <a href="#ticker" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 text-cream/70 hover:text-cream transition-colors hidden sm:block" aria-label="Scroll down">
+      <svg class="w-7 h-7 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div id="ticker" class="relative z-10 bg-charcoal text-cream py-3.5 border-y-4 border-mustard overflow-hidden select-none">
+    <div class="marquee font-display text-xl sm:text-2xl uppercase tracking-wide whitespace-nowrap">
+      <span class="flex">
+        <span class="px-6">Dine-In</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Takeout</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Delivery</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Vegan Garbage Plate</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Snappy German Franks</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Crispy Home Fries</span><span class="px-6 text-mustard">✦</span>
+      </span>
+      <span class="flex" aria-hidden="true">
+        <span class="px-6">Dine-In</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Takeout</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Delivery</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Vegan Garbage Plate</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Snappy German Franks</span><span class="px-6 text-mustard">✦</span>
+        <span class="px-6">Crispy Home Fries</span><span class="px-6 text-mustard">✦</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ============ HIGHLIGHTS / FEATURES ============ -->
+  <section id="story" class="relative bg-cream py-20 sm:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal max-w-2xl">
+        <p class="font-head font-bold uppercase tracking-[0.2em] text-ketchup text-sm mb-3">Worth the steps</p>
+        <h2 class="font-display uppercase text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.9] text-charcoal">A Rochester<br/>institution in a<br/><span class="text-ketchup">tiny shack.</span></h2>
+        <p class="mt-6 text-lg text-charcoal/75 max-w-xl">
+          Cozy, busy, and a little bit quirky — Dogtown has been slinging snappy franks and famous garbage plates on Monroe Ave for years. Friendly counter staff who'll walk you through every topping, food out fast, and prices that won't bite.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- card -->
+        <article class="reveal group rounded-3xl bg-white border-2 border-charcoal/10 p-7 hover:border-ketchup/40 hover:-translate-y-1 transition-all duration-200 cursor-default">
+          <div class="grid place-items-center w-12 h-12 rounded-2xl bg-ketchup/10 text-ketchup mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14c-1.5 1.5-1.5 4 0 5.5s4 1.5 5.5 0L20 9c1.5-1.5 1.5-4 0-5.5S16 2 14.5 3.5z"/><path d="M8.5 12.5l7-7"/></svg>
+          </div>
+          <h3 class="font-head font-extrabold text-xl text-charcoal">Dogs named after breeds</h3>
+          <p class="mt-2 text-charcoal/70">German-style franks with a real snap — the Coyote, the Cincinnati, the Chicago Bulldog and more.</p>
+        </article>
+
+        <article class="reveal group rounded-3xl bg-white border-2 border-charcoal/10 p-7 hover:border-mustard/60 hover:-translate-y-1 transition-all duration-200 cursor-default" style="transition-delay:.05s">
+          <div class="grid place-items-center w-12 h-12 rounded-2xl bg-mustard/15 text-mustard-deep mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M5 11l1 8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-8M7 11V8a5 5 0 0 1 10 0v3"/></svg>
+          </div>
+          <h3 class="font-head font-extrabold text-xl text-charcoal">Legendary garbage plates</h3>
+          <p class="mt-2 text-charcoal/70">Home fries, mac salad, meat sauce, the works — including a Vegan Garbage Plate locals swear by.</p>
+        </article>
+
+        <article class="reveal group rounded-3xl bg-white border-2 border-charcoal/10 p-7 hover:border-ketchup/40 hover:-translate-y-1 transition-all duration-200 cursor-default" style="transition-delay:.1s">
+          <div class="grid place-items-center w-12 h-12 rounded-2xl bg-green-600/10 text-green-700 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 9-9 0 4-1 7-3 9"/><path d="M11 20c0-4 2-7 5-9"/></svg>
+          </div>
+          <h3 class="font-head font-extrabold text-xl text-charcoal">Veggie &amp; vegan, done right</h3>
+          <p class="mt-2 text-charcoal/70">"So many good vegan options." Veggie burgers, Chicago-style veggie dogs and chili fries that actually slap.</p>
+        </article>
+
+        <article class="reveal group rounded-3xl bg-white border-2 border-charcoal/10 p-7 hover:border-mustard/60 hover:-translate-y-1 transition-all duration-200 cursor-default" style="transition-delay:.15s">
+          <div class="grid place-items-center w-12 h-12 rounded-2xl bg-mustard/15 text-mustard-deep mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 class="font-head font-extrabold text-xl text-charcoal">$10–20 &amp; friendly</h3>
+          <p class="mt-2 text-charcoal/70">"Friendly staff, great food, great service, and low prices." Dine-in, takeout or delivery.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section id="menu" class="relative bg-ketchup-deep text-cream py-20 sm:py-28 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-head font-bold uppercase tracking-[0.2em] text-mustard-light text-sm mb-3">Order up</p>
+          <h2 class="font-display uppercase text-[clamp(2.6rem,7vw,5.5rem)] leading-[0.88]">The Menu</h2>
+        </div>
+        <a href="https://dogtownhots.com" target="_blank" rel="noopener" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-mustard text-charcoal font-head font-extrabold px-6 py-3.5 cursor-pointer hover:bg-mustard-light">
+          Full menu &amp; ordering
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Popular pills -->
+      <div class="reveal flex flex-wrap gap-2.5 mb-10">
+        <span class="font-head font-bold text-sm uppercase tracking-wide rounded-full bg-mustard text-charcoal px-4 py-2">★ Most Popular</span>
+        <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Vegetarian-friendly</span>
+        <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Mac salad</span>
+        <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Outdoor seating</span>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-3">
+        <!-- Column: Signature Dogs -->
+        <div class="reveal">
+          <h3 class="font-display uppercase text-2xl text-mustard-light border-b-2 border-cream/15 pb-3 mb-5">Signature Dogs</h3>
+          <ul class="space-y-5">
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Chicago Bulldog</p><p class="text-cream/65 text-sm">Snappy frank, all the Chicago fixings — veggie version available.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$6</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">The Coyote</p><p class="text-cream/65 text-sm">A house favorite stacked high with toppings.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$6</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">The Cincinnati</p><p class="text-cream/65 text-sm">Chili-loaded and unmistakable.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$6</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Polish Sausage</p><p class="text-cream/65 text-sm">Grilled, juicy, dressed your way.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$7</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column: Plates & Burgers -->
+        <div class="reveal" style="transition-delay:.07s">
+          <h3 class="font-display uppercase text-2xl text-mustard-light border-b-2 border-cream/15 pb-3 mb-5">Plates &amp; Burgers</h3>
+          <ul class="space-y-5">
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Vegan Garbage Plate <span class="ml-1 align-middle text-[10px] font-bold uppercase bg-green-600 text-white rounded px-1.5 py-0.5">Vegan</span></p><p class="text-cream/65 text-sm">The plate that put us on the map, fully plant-based.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$12</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Veggie Burger Plate</p><p class="text-cream/65 text-sm">Home fries, mac salad, the whole spread.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$11</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Cheeseburger &amp; Fries</p><p class="text-cream/65 text-sm">Griddled smash, crisp fries on the side.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$10</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Beef Dog · Veggie Chili Fries</p><p class="text-cream/65 text-sm">Loaded chili fries, your way.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$9</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column: Sides & Sweets -->
+        <div class="reveal" style="transition-delay:.14s">
+          <h3 class="font-display uppercase text-2xl text-mustard-light border-b-2 border-cream/15 pb-3 mb-5">Sides &amp; Sweets</h3>
+          <ul class="space-y-5">
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Dog Town Home Fries <span class="ml-1 align-middle text-[10px] font-bold uppercase bg-mustard text-charcoal rounded px-1.5 py-0.5">Popular</span></p><p class="text-cream/65 text-sm">Crispy, golden, the move every time.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$5</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Mac Salad</p><p class="text-cream/65 text-sm">Creamy, classic, fan-favorite.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$4</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Root Beer <span class="ml-1 align-middle text-[10px] font-bold uppercase bg-mustard text-charcoal rounded px-1.5 py-0.5">Popular</span></p><p class="text-cream/65 text-sm">Ice cold, in the bottle.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$3</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4">
+              <div><p class="font-head font-bold text-lg">Cherry Pie</p><p class="text-cream/65 text-sm">Sweet finish to a snappy meal.</p></div>
+              <span class="font-head font-bold text-mustard-light shrink-0">$4</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="reveal mt-10 text-cream/55 text-sm italic">Menu items reflect popular dishes; prices are approximate. See dogtownhots.com for the full, current menu.</p>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" class="relative bg-cream py-20 sm:py-28 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
+        <div>
+          <p class="font-head font-bold uppercase tracking-[0.2em] text-ketchup text-sm mb-3">Don't take our word for it</p>
+          <h2 class="font-display uppercase text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.9] text-charcoal">Loved by<br/>3,725 locals.</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="font-display text-6xl text-ketchup leading-none">4.7</span>
+          <div>
+            <div class="flex text-mustard-deep" aria-label="4.7 out of 5 stars">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+              <svg class="w-5 h-5 text-mustard-deep/40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+            </div>
+            <p class="font-head font-semibold text-charcoal/70 text-sm mt-1">Google · 3,725 reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <figure class="reveal rounded-3xl bg-white border-2 border-charcoal/10 p-7 flex flex-col">
+          <div class="flex text-mustard-deep mb-4" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+          </div>
+          <blockquote class="font-body text-lg text-charcoal/85 flex-1">"The employees are super nice! Thank you for going over menu items with us. Cozy and busy atmosphere. Food came out quick. Fries were crispy, bun was not soggy."</blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <span class="grid place-items-center w-10 h-10 rounded-full bg-ketchup text-cream font-head font-bold">JM</span>
+            <span><span class="block font-head font-bold text-charcoal">J M</span><span class="block text-charcoal/55 text-sm">Local Guide · visiting from Oregon</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="reveal rounded-3xl bg-white border-2 border-charcoal/10 p-7 flex flex-col" style="transition-delay:.07s">
+          <div class="flex text-mustard-deep mb-4" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+          </div>
+          <blockquote class="font-body text-lg text-charcoal/85 flex-1">"So many good vegan options. Who doesn't love a good glizzy. 10/10 will go again. The counter girlie explained everything — they were amazing."</blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <span class="grid place-items-center w-10 h-10 rounded-full bg-mustard-deep text-charcoal font-head font-bold">WC</span>
+            <span><span class="block font-head font-bold text-charcoal">W. Carrillo</span><span class="block text-charcoal/55 text-sm">Local Guide · 24 reviews</span></span>
+          </figcaption>
+        </figure>
+
+        <figure class="reveal rounded-3xl bg-charcoal text-cream p-7 flex flex-col" style="transition-delay:.14s">
+          <div class="flex text-mustard mb-4" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-.9z"/></svg>
+          </div>
+          <blockquote class="font-body text-lg text-cream/90 flex-1">"Best dogs in town — and I'd argue the best garbage plates as well! A large variety of options and toppings, plus specials you won't find anywhere else. The accolades back it up."</blockquote>
+          <figcaption class="mt-5 flex items-center gap-3">
+            <span class="grid place-items-center w-10 h-10 rounded-full bg-mustard text-charcoal font-head font-bold">J</span>
+            <span><span class="block font-head font-bold text-cream">Jason</span><span class="block text-cream/55 text-sm">Local Guide · 1,829 photos</span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="reveal mt-8 text-center"><a href="https://dogtownhots.com" target="_blank" rel="noopener" class="font-head font-bold text-ketchup underline-grow cursor-pointer">Read all 3,725 reviews →</a></p>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section id="visit" class="relative bg-charcoal text-cream py-20 sm:py-28 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="font-head font-bold uppercase tracking-[0.2em] text-mustard-light text-sm mb-3">Come hang</p>
+        <h2 class="font-display uppercase text-[clamp(2.6rem,7vw,5rem)] leading-[0.88]">Find the<br/><span class="text-mustard-light">shack.</span></h2>
+
+        <dl class="mt-9 space-y-6">
+          <div class="flex items-start gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-cream/10 text-mustard-light shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><dt class="font-head font-bold text-lg">Address</dt><dd class="text-cream/75">691 Monroe Ave, Rochester, NY 14607</dd></div>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-cream/10 text-mustard-light shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><dt class="font-head font-bold text-lg">Hours</dt><dd class="text-cream/75"><span class="text-mustard-light font-semibold">Open now</span> · closes 10:45 PM daily</dd></div>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="grid place-items-center w-11 h-11 rounded-xl bg-cream/10 text-mustard-light shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div><dt class="font-head font-bold text-lg">Phone</dt><dd><a href="tel:+15852716620" class="text-cream/75 hover:text-mustard-light transition-colors cursor-pointer">(585) 271-6620</a></dd></div>
+          </div>
+        </dl>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=691+Monroe+Ave+Rochester+NY+14607" target="_blank" rel="noopener" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-mustard text-charcoal font-head font-extrabold px-6 py-3.5 cursor-pointer hover:bg-mustard-light">Get Directions</a>
+          <a href="https://dogtownhots.com" target="_blank" rel="noopener" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-cream/10 border-2 border-cream/30 text-cream font-head font-bold px-6 py-3.5 cursor-pointer hover:bg-cream/20">Order Online</a>
+        </div>
+
+        <div class="mt-9 flex flex-wrap gap-2.5">
+          <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Dine-in</span>
+          <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Takeout</span>
+          <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Delivery</span>
+          <span class="font-head font-semibold text-sm rounded-full bg-cream/10 border border-cream/20 px-4 py-2">Outdoor seating</span>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl overflow-hidden border-4 border-cream/15 shadow-2xl aspect-[4/3] lg:aspect-auto lg:h-[480px]">
+        <iframe
+          title="Map to Dogtown, 691 Monroe Ave, Rochester NY"
+          class="w-full h-full"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=691+Monroe+Ave+Rochester+NY+14607&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="relative bg-ketchup text-cream py-20 sm:py-24 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center reveal">
+      <h2 class="font-display uppercase text-[clamp(2.6rem,8vw,6rem)] leading-[0.86] drop-shadow-[0_5px_0_rgba(92,13,13,.6)]">Get your<br/>dog on.</h2>
+      <p class="mt-5 text-xl text-cream/90 max-w-xl mx-auto">Snappy franks, killer plates, and the friendliest counter in Rochester. Worth every step.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3.5">
+        <a href="https://dogtownhots.com" target="_blank" rel="noopener" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-charcoal text-cream font-head font-extrabold text-lg px-8 py-4 cursor-pointer hover:bg-ketchup-deep shadow-[0_12px_0_-2px_#5C0D0D]">Order Now</a>
+        <a href="tel:+15852716620" class="btn-pop inline-flex items-center gap-2 rounded-xl bg-cream text-charcoal font-head font-extrabold text-lg px-8 py-4 cursor-pointer hover:bg-cream-deeper">Call (585) 271-6620</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-charcoal text-cream/80 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8 border-b border-cream/10 pb-10">
+        <div>
+          <a href="#top" class="flex items-center gap-2.5 mb-3 w-max" aria-label="Dogtown home">
+            <span class="grid place-items-center w-9 h-9 rounded-lg bg-ketchup text-cream rotate-[-6deg]">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14c-1.5 1.5-1.5 4 0 5.5s4 1.5 5.5 0L20 9c1.5-1.5 1.5-4 0-5.5S16 2 14.5 3.5z"/><path d="M8.5 12.5l7-7"/></svg>
+            </span>
+            <span class="font-display text-2xl tracking-wide text-cream">DOG<span class="text-mustard">TOWN</span></span>
+          </a>
+          <p class="text-sm text-cream/60 max-w-sm">German-style franks named after dog breeds, garbage plates, burgers &amp; loads of veggie eats. A Rochester original.</p>
+        </div>
+        <nav class="flex flex-wrap gap-x-8 gap-y-3 font-head font-semibold text-sm" aria-label="Footer">
+          <a href="#menu" class="hover:text-mustard transition-colors cursor-pointer">Menu</a>
+          <a href="#story" class="hover:text-mustard transition-colors cursor-pointer">Our Story</a>
+          <a href="#reviews" class="hover:text-mustard transition-colors cursor-pointer">Reviews</a>
+          <a href="#visit" class="hover:text-mustard transition-colors cursor-pointer">Visit</a>
+          <a href="https://dogtownhots.com" target="_blank" rel="noopener" class="hover:text-mustard transition-colors cursor-pointer">dogtownhots.com</a>
+        </nav>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-8 text-sm text-cream/50">
+        <p>691 Monroe Ave, Rochester, NY 14607 · (585) 271-6620</p>
+        <p>© <span id="year"></span> Dogtown. Snappy since day one.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Nav shrink/shadow on scroll
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('top-1', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
